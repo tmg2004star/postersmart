@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Janja - Biashara Yako, Kisasa Zaidi</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1D4ED8', // Deep Blue
+                        'secondary-gold': '#FFD700', // Gold/Yellow
+                        'neutral-white': '#FFFFFF',
+                        'dark-gray': '#1F2937',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'shine': 'shine 1.5s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'fadeInUp': 'fadeInUp 1s ease-out',
+                    },
+                    keyframes: {
+                        shine: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(1.01)' },
+                        },
+                        float: {
+                            '0%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                            '100%': { transform: 'translateY(0px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kuweka font ya Inter kama default */
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            /* Kuwezesha scrolling kwenye simu */
+            overflow-y: auto; 
+            overflow-x: hidden;
+        }
+        /* Gradient Background */
+        .poster-bg {
+            background: linear-gradient(150deg, #1D4ED8 0%, #3B82F6 100%);
+        }
+        /* Custom phone mockup styling */
+        .phone-mockup {
+            width: 250px;
+            height: 500px;
+            background: #252525;
+            border-radius: 30px;
+            padding: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+            position: relative;
+            transform: rotateY(-10deg) rotateX(10deg); /* 3D perspective subtle effect */
+            transition: transform 0.5s;
+        }
+        .phone-screen {
+            background: #f0f4f8; /* Light gray screen background */
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #1D4ED8; /* Inner blue border */
+        }
+        /* Mobile dashboard styles */
+        .dashboard-header {
+            background-color: #1D4ED8;
+            color: white;
+            padding: 10px 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-card {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 8px;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .stat-card.sales { background-color: #2ECC71; color: white; } /* Green for Sales */
+        .stat-card.profit { background-color: #FFD700; color: #1F2937; } /* Gold for Profit */
+        .stat-card.stock { background-color: #F39C12; color: white; } /* Orange for Stock */
+        
+        /* Icon styles (using simple text for illustration) */
+        .icon-small {
+            font-size: 1.1em;
+            margin-right: 5px;
+        }
+        
+        /* Kitufe kipya cha 'BONYEZA HAPA' */
+        .welcomePage a {
+            text-decoration: none;
+            color: #1D4ED8; /* Dark Blue */
+            font-weight: 900;
+            padding: 10px 20px;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .welcomePage button {
+            background-color: #FFD700; /* Gold */
+            border: 3px solid #FBBF24; /* Lighter gold for border */
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease-in-out;
+            margin-top: 20px;
+        }
+        
+        .welcomePage button:hover {
+            background-color: #FBBF24;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+        }
+        
+        /* Animation class to apply on load */
+        .animate-delay-1 { animation-delay: 0.5s; }
+        .animate-delay-2 { animation-delay: 1s; }
+        .animate-delay-3 { animation-delay: 1.5s; }
+        .animate-delay-4 { animation-delay: 2s; } /* Delay for new button */
+        
+        /* Responsive adjustments for mobile devices */
+        @media (max-width: 768px) {
+            .poster-container {
+                flex-direction: column;
+                padding: 20px;
+                gap: 0; /* Punguza gap kwenye simu */
+            }
+            .text-section {
+                text-align: center;
+                max-width: 100%;
+                margin-top: 30px;
+            }
+            .phone-mockup {
+                transform: none; /* Ondoa 3D effect kwenye simu */
+                margin-top: 40px;
+                margin-bottom: 20px;
+                width: 250px;
+                height: 500px;
+            }
+            .welcomePage button {
+                padding: 0; /* Remove padding from button to control it via <a> */
+            }
+            .welcomePage a {
+                 font-size: 1.2em; /* Bigger text on mobile */
+                 padding: 12px 24px;
+            }
+        }
+
+    </style>
+</head>
+<body class="poster-bg flex justify-center items-center p-4">
+
+    <div class="poster-container flex flex-wrap lg:flex-nowrap justify-center items-center gap-12 max-w-6xl mx-auto rounded-xl shadow-2xl bg-white/20 backdrop-blur-sm p-8 md:p-16 my-8">
+
+        <!-- TEXT SECTION (LEFT) -->
+        <div class="text-section max-w-lg text-left md:text-left animate-fadeInUp">
+            
+            <h1 class="text-5xl md:text-6xl font-black font-poppins text-secondary-gold leading-tight animate-shine">
+                Smart Janja
+            </h1>
+
+            <p class="text-2xl md:text-3xl font-bold mt-2 mb-6 text-neutral-white">
+                Biashara yako, kisasa zaidi.
+            </p>
+
+            <!-- PROBLEM SOLVED -->
+            <div class="bg-dark-gray/90 p-5 rounded-xl shadow-lg border-l-4 border-secondary-gold mb-6 animate-delay-1">
+                <p class="text-sm font-semibold text-secondary-gold uppercase tracking-wider mb-2">TATIZO TUNALOLITATUA:</p>
+                <p class="text-neutral-white">
+                    Uchovu wa <strong>kupoteza rekodi</strong>, kutojua <strong>faida halisi</strong>, na usimamizi mbaya wa bidhaa.
+                    Hii ndiyo sababu wafanyabiashara wengi hupata hasara.
+                </p>
+            </div>
+
+            <!-- KEY SOLUTION -->
+            <div class="space-y-4 mb-8 text-neutral-white animate-delay-2">
+                <h2 class="text-xl font-bold border-b pb-2 border-white/50">Simamia Biashara Kirahisi:</h2>
+                <div class="flex items-start justify-center md:justify-start">
+                    <span class="text-secondary-gold text-2xl mr-3">✓</span>
+                    <p class="flex-1 text-left"><strong>Rekodi Mauzo:</strong> Kila shughuli inaandikwa, papo hapo kwenye simu yako.</p>
+                </div>
+                <div class="flex items-start justify-center md:justify-start">
+                    <span class="text-secondary-gold text-2xl mr-3">📈</span>
+                    <p class="flex-1 text-left"><strong>Fuatilia Faida/Hasara:</strong> Jua hali ya biashara yako kwa ripoti kamili za kila siku.</p>
+                </div>
+                <div class="flex items-start justify-center md:justify-start">
+                    <span class="text-secondary-gold text-2xl mr-3">📦</span>
+                    <p class="flex-1 text-left"><strong>Usimamizi wa Stok:</strong> Jua bidhaa iliyobaki kabla haijaisha sokoni.</p>
+                </div>
+            </div>
+
+            <!-- FOOTER/CTA -->
+            <div class="bg-primary-blue/80 text-center p-4 rounded-lg animate-delay-3">
+                <p class="text-xl font-black text-secondary-gold">Anza Kujanja Sasa!</p>
+                <p class="text-xs text-white/80 mt-1">Powered by TMG Technology.</p>
+                
+                <!-- NEW BUTTON ADDED HERE -->
+                <div class="welcomePage animate-delay-4">
+                    <button>
+                        <a href="https://tmg2004star.github.io/smartjanja/">BONYEZA HAPA</a>
+                    </button>
+                </div>
+                
+            </div>
+
+        </div>
+
+        <!-- PHONE MOCKUP (RIGHT) -->
+        <div class="flex justify-center items-center animate-float">
+            <div class="phone-mockup shadow-2xl hover:transform-none transform transition duration-500">
+                <div class="phone-screen">
+                    
+                    <!-- Dashboard Content -->
+                    <div class="dashboard-header">
+                        <span>Smart Janja</span>
+                        <span class="text-lg">...</span>
+                    </div>
+
+                    <div class="p-3">
+                        <h2 class="text-dark-gray text-lg font-bold mb-3">Muhtasari wa Leo</h2>
+                        
+                        <!-- Sales Card -->
+                        <div class="stat-card sales">
+                            <p class="text-xs font-light opacity-80">MAUZO YA LEO</p>
+                            <div class="flex items-center mt-1">
+                                <span class="icon-small">💰</span>
+                                <span class="text-2xl font-bold">Tsh 450,000</span>
+                            </div>
+                        </div>
+
+                        <!-- Profit Card -->
+                        <div class="stat-card profit">
+                            <p class="text-xs font-light opacity-80">FAIDA HALISI</p>
+                            <div class="flex items-center mt-1">
+                                <span class="icon-small">💹</span>
+                                <span class="text-2xl font-bold">Tsh 125,500</span>
+                            </div>
+                        </div>
+
+                        <!-- Stock/Inventory Management Card -->
+                        <div class="stat-card stock">
+                            <p class="text-xs font-light opacity-80">BIDHAA HATARINI</p>
+                            <div class="flex items-center mt-1">
+                                <span class="icon-small">⚠️</span>
+                                <span class="text-2xl font-bold">4 Bidhaa</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Report Chart Mockup -->
+                        <div class="bg-white p-3 rounded-lg mt-4 shadow-md">
+                            <p class="text-sm font-semibold text-dark-gray mb-2">Grafu ya Wiki</p>
+                            <div class="h-20 bg-gray-200 flex items-end p-1 rounded-md">
+                                <!-- Bar chart bars (mock data) -->
+                                <div class="w-1/6 h-3/5 bg-primary-blue mx-0.5 rounded-sm" title="J1"></div>
+                                <div class="w-1/6 h-4/5 bg-primary-blue mx-0.5 rounded-sm" title="J2"></div>
+                                <div class="w-1/6 h-2/5 bg-primary-blue mx-0.5 rounded-sm" title="J3"></div>
+                                <div class="w-1/6 h-5/5 bg-secondary-gold mx-0.5 rounded-sm animate-pulse" title="Leo"></div>
+                                <div class="w-1/6 h-1/5 bg-primary-blue mx-0.5 rounded-sm" title="J5"></div>
+                                <div class="w-1/6 h-2/5 bg-primary-blue mx-0.5 rounded-sm" title="J6"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
